@@ -315,3 +315,44 @@ footer {
     border-left-color: #ffc107;
     color: #ffd166;
 }
+
+
+/* Compilation History */
+
+.history-container {
+    background: #ffffff;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.1);
+}
+
+.history-container h3 {
+    color: #001F3F;
+    margin-bottom: 15px;
+}
+
+.history-item {
+    background: #F4F7FB;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 4px solid #123E66;
+    border-radius: 5px;
+}
+
+.history-item p {
+    margin: 5px 0;
+}
+
+#clearHistoryBtn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#clearHistoryBtn:hover {
+    background: #b02a37;
+}

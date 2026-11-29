@@ -63,6 +63,56 @@ document.addEventListener("DOMContentLoaded", function () {
     const resetBtn = document.getElementById("resetBtn");
     const copyBtn = document.getElementById("copyBtn");
     const downloadBtn = document.getElementById("downloadBtn");
+
+    // Compilation History Elements
+    const historyList = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    let compilationHistory = [];
+    
+    function displayHistory() {
+
+        historyList.innerHTML = "";
+
+        if (compilationHistory.length === 0) {
+            historyList.textContent = "No compilation history yet.";
+            return;
+        }
+
+        compilationHistory.forEach(function (item, index) {
+
+            const historyItem = document.createElement("div");
+            historyItem.className = "history-item";
+
+            const details = [
+                "Run: " + (index + 1),
+                "Language: " + item.language,
+                "Status: " + item.status,
+                "Output: " + item.output
+            ];
+
+            details.forEach(function (detail) {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = detail;
+                historyItem.appendChild(paragraph);
+            });
+
+            historyList.appendChild(historyItem);
+
+        });
+        
+        // Clear Compilation History
+        clearHistoryBtn.addEventListener("click", function () {
+
+            compilationHistory = [];
+
+            displayHistory();
+
+        });
+
+    }
+
+    
     const output = document.getElementById("output");
 
     // Run Code button
@@ -169,6 +219,16 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             output.textContent = resultText;
+            
+            // Save Compilation History
+            compilationHistory.push({
+                language: selectedLanguage.toUpperCase(),
+                status: result.status,
+                output: result.output || result.error || "No output"
+            });
+
+            displayHistory();
+
 
         } catch (error) {
 
