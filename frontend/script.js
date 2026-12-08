@@ -68,7 +68,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const historyList = document.getElementById("historyList");
     const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
-    let compilationHistory = [];
+    let compilationHistory = JSON.parse(
+        localStorage.getItem("compilationHistory")
+    ) || [];
+
     
     function displayHistory() {
 
@@ -101,14 +104,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
         
+       
         // Clear Compilation History
         clearHistoryBtn.addEventListener("click", function () {
 
             compilationHistory = [];
 
+            localStorage.removeItem("compilationHistory");
+
             displayHistory();
 
         });
+
+
 
     }
 
@@ -227,6 +235,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 output: result.output || result.error || "No output"
             });
 
+            // Keep only the latest 10 records
+            if (compilationHistory.length > 10) {
+                compilationHistory.shift();
+            }
+
+            // Save updated history in LocalStorage
+            localStorage.setItem(
+                "compilationHistory",
+                JSON.stringify(compilationHistory)
+            );
+
+            // Display History
             displayHistory();
 
 
