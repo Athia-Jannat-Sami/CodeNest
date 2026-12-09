@@ -24,13 +24,13 @@ The project provides a simple, user-friendly coding environment with custom inpu
 
 | Technology | Purpose |
 
-| HTML | Website structure |
-| CSS | Styling and responsive design |
-| JavaScript | Frontend functionality |
-| Node.js | Backend runtime |
-| Express.js | Backend framework |
-| CodeMirror | Code editor |
-| Judge0 API | Code compilation and execution |
+| HTML-->Website structure |
+| CSS-->Styling and responsive design |
+| JavaScript-->Frontend functionality |
+| Node.js-->Backend runtime |
+| Express.js-->Backend framework |
+| CodeMirror-->Code editor |
+| Judge0 API-->Code compilation and execution |
 
 ## 📁 Project Structure
 
