@@ -317,57 +317,153 @@ footer {
 }
 
 
-/* Compilation History */
+
+/* Compilation History - Improved Design */
 
 .history-container {
-    background: #ffffff;
-    padding: 20px;
-    margin-top: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.1);
+    background: #FFFFFF;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    border: 1px solid #DCE5EF;
+    box-shadow: 0 5px 18px rgba(0, 31, 63, 0.12);
 }
 
 .history-container h3 {
     color: #001F3F;
-    margin-bottom: 15px;
+    font-size: 23px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E6EEF7;
 }
 
 .history-item {
     background: #F4F7FB;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-left: 4px solid #123E66;
-    border-radius: 5px;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-left: 5px solid #123E66;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.history-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 31, 63, 0.12);
+    transform: translateY(-2px);
 }
 
 .history-item p {
-    margin: 5px 0;
+    margin: 8px 0;
+    color: #333333;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.delete-history-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.delete-history-btn:hover {
+    background: #b02a37;
 }
 
 #clearHistoryBtn {
     background: #dc3545;
     color: white;
     border: none;
-    padding: 10px 16px;
-    border-radius: 5px;
+    padding: 11px 18px;
+    border-radius: 6px;
     cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
 }
 
 #clearHistoryBtn:hover {
     background: #b02a37;
 }
-/* Delete Individual History Button */
 
-.delete-history-btn {
-    background: #dc3545;
+/* Responsive History Design */
+
+@media (max-width: 600px) {
+    .history-container {
+        padding: 15px;
+    }
+
+    .history-item {
+        padding: 12px;
+    }
+
+    .history-item p {
+        font-size: 13px;
+    }
+}
+
+
+/* Compiler Action Buttons */
+
+#clearBtn,
+#resetBtn,
+#copyBtn,
+#downloadBtn {
     color: white;
     border: none;
-    padding: 7px 14px;
-    border-radius: 5px;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    margin-top: 8px;
+    margin: 5px;
+    transition: 0.3s ease;
 }
 
-.delete-history-btn:hover {
-    background: #b02a37;
+/* Clear Code - Grey */
+#clearBtn {
+    background: #64748B;
 }
+
+#clearBtn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
+/* Reset - Purple */
+#resetBtn {
+    background: #7C3AED;
+}
+
+#resetBtn:hover {
+    background: #6D28D9;
+    transform: translateY(-2px);
+}
+
+/* Copy Code - Teal */
+#copyBtn {
+    background: #0891B2;
+}
+
+#copyBtn:hover {
+    background: #0E7490;
+    transform: translateY(-2px);
+}
+
+/* Download Code - Green */
+#downloadBtn {
+    background: #15803D;
+}
+
+#downloadBtn:hover {
+    background: #166534;
+    transform: translateY(-2px);
+}
+
+
+
