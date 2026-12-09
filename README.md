@@ -22,7 +22,7 @@ The project provides a simple, user-friendly coding environment with custom inpu
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
+| Technology       Purpose |
 
 | HTML-->Website structure |
 | CSS-->Styling and responsive design |
