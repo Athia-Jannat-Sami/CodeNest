@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        compilationHistory.forEach(function (item, index) {
+        [...compilationHistory].reverse().forEach(function (item, index) {
 
             const historyItem = document.createElement("div");
             historyItem.className = "history-item";
@@ -91,6 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Run: " + (index + 1),
                 "Language: " + item.language,
                 "Status: " + item.status,
+                "Date & Time: " + item.dateTime,
                 "Output: " + item.output
             ];
 
@@ -100,26 +101,49 @@ document.addEventListener("DOMContentLoaded", function () {
                 historyItem.appendChild(paragraph);
             });
 
+            // Delete Button
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-history-btn";
+
+            deleteButton.addEventListener("click", function () {
+
+                compilationHistory.splice(
+                    compilationHistory.length - 1 - index,
+                    1
+                );
+
+                localStorage.setItem(
+                    "compilationHistory",
+                    JSON.stringify(compilationHistory)
+                );
+
+                displayHistory();
+
+            });
+
+            historyItem.appendChild(deleteButton);
+            // Add the record to the history section
             historyList.appendChild(historyItem);
 
         });
         
        
-        // Clear Compilation History
-        clearHistoryBtn.addEventListener("click", function () {
-
-            compilationHistory = [];
-
-            localStorage.removeItem("compilationHistory");
-
-            displayHistory();
-
-        });
-
-
-
     }
 
+    // Clear Compilation History
+    clearHistoryBtn.addEventListener("click", function () {
+
+        compilationHistory = [];
+
+        localStorage.removeItem("compilationHistory");
+
+        displayHistory();
+
+    });
+
+    // Display saved history when page loads
+    displayHistory();
     
     const output = document.getElementById("output");
 
@@ -229,11 +253,15 @@ document.addEventListener("DOMContentLoaded", function () {
             output.textContent = resultText;
             
             // Save Compilation History
+            
             compilationHistory.push({
                 language: selectedLanguage.toUpperCase(),
                 status: result.status,
-                output: result.output || result.error || "No output"
+                output: result.output || result.error || "No output",
+                dateTime: new Date().toLocaleString()
             });
+
+
 
             // Keep only the latest 10 records
             if (compilationHistory.length > 10) {
