@@ -427,11 +427,11 @@ footer {
 
 /* Clear Code - Grey */
 #clearBtn {
-    background: #64748B;
+    background: #456085;
 }
 
 #clearBtn:hover {
-    background: #475569;
+    background: #394659;
     transform: translateY(-2px);
 }
 
@@ -466,4 +466,292 @@ footer {
 }
 
 
+/* Step 41: Fully Responsive Design */
+
+/* Tablet Screens */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .languages,
+    .compiler-section,
+    .about {
+        padding: 45px 5%;
+    }
+
+    .compiler-box {
+        padding: 22px;
+    }
+
+    .language-card {
+        width: 220px;
+    }
+
+    .compiler-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .compiler-buttons button {
+        flex: 1 1 150px;
+    }
+
+    #code,
+    #input,
+    #output,
+    .CodeMirror {
+        max-width: 100%;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 15px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .start-btn {
+        padding: 12px 22px;
+    }
+
+    .languages,
+    .compiler-section,
+    .about {
+        padding: 35px 15px;
+    }
+
+    .languages h2,
+    .compiler-section h2,
+    .about h2 {
+        font-size: 23px;
+    }
+
+    .language-container {
+        gap: 18px;
+    }
+
+    .language-card {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .compiler-box {
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    .compiler-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    #language {
+        width: 100%;
+    }
+
+    #code {
+        height: 250px;
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    .CodeMirror {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    #input {
+        height: 90px;
+        font-size: 13px;
+    }
+
+    .compiler-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .compiler-buttons button {
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+    }
+
+    #runBtn {
+        width: 100%;
+    }
+
+    #output {
+        font-size: 13px;
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .history-container {
+        padding: 15px;
+    }
+
+    .history-container h3 {
+        font-size: 20px;
+    }
+
+    .history-item {
+        padding: 12px;
+    }
+
+    .delete-history-btn,
+    #clearHistoryBtn {
+        width: 100%;
+    }
+
+    footer {
+        font-size: 13px;
+        padding: 18px 10px;
+    }
+}
+
+
+/* Step 42: Website Design Improvements */
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navbar Link Effects */
+.nav-links a {
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #87CEEB;
+    transform: translateY(-2px);
+}
+
+/* Start Button Animation */
+.start-btn {
+    transition: 0.3s ease;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Language Card Animation */
+.language-card {
+    transition: 0.3s ease;
+}
+
+.language-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Run Button Animation */
+#runBtn {
+    transition: 0.3s ease;
+}
+
+#runBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 31, 63, 0.2);
+}
+
+/* Section Spacing */
+.languages,
+.compiler-section,
+.about {
+    scroll-margin-top: 20px;
+}
+
+
+/* Step 43: Professional Footer Design */
+
+footer {
+    background: #001F3F;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+    border-top: 3px solid #123E66;
+}
+
+footer p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+
+/* Step 44: Back to Top Link */
+
+.back-to-top {
+    display: inline-block;
+    color: #87CEEB;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    border-radius: 6px;
+}
 
